@@ -1,0 +1,7 @@
+$client = [System.Net.Sockets.TcpClient]::new()
+$client.Connect("Anthem MLX-SLM IP", 14999)
+$stream = $client.GetStream()
+$command = [System.Text.Encoding]::ASCII.GetBytes("Z1POW1;")
+$stream.Write($command, 0, $command.Length)
+$stream.Flush()
+$client.Close()
